@@ -1,0 +1,26 @@
+# Secrets & Credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+tokens/
+*.token
+*.key
+
+# Runtime Data & SQLite WAL
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+logs/

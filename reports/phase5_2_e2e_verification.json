@@ -1,0 +1,108 @@
+{
+  "requests_used": 1,
+  "total_tokens_used": 27501,
+  "decision": {
+    "candidate_id": "e2e-p52-cand-final",
+    "symbol": "RELIANCE",
+    "advisory_mode": "AI_REVIEWED",
+    "ai_assessment": {
+      "candidate_id": "e2e-p52-cand-final",
+      "snapshot_id": "e2e-p52-snap-final",
+      "assessed_at_ist": "2026-11-27T16:48:05+05:30",
+      "assessment": "SUPPORT",
+      "relative_rank": 1,
+      "supporting_evidence": [
+        "mtf_alignment is BULLISH_ALIGNED",
+        "nifty_direction is BULLISH and sector_roc_5 is 0.45",
+        "relative_volume is 1.85",
+        "ema20_5m (2949.0) > ema50_5m (2935.0) with adx_5m at 27.2 and rsi_5m at 49.5",
+        "strategy_qualification is PASSED, risk_eligible is true, and net_rr_ratio is 2.05"
+      ],
+      "contradictory_evidence": [],
+      "identified_risks": [
+        "Support and resistance levels are null, preventing verification of nearby key levels.",
+        "recent_completed_candles_5m is empty and 1m/15m indicator values are not provided in the snapshot.",
+        "data_freshness is REPLAY."
+      ],
+      "missing_information": [
+        "recent_completed_candles_5m",
+        "support_level",
+        "resistance_level",
+        "historical_stats",
+        "1m and 15m indicator values"
+      ],
+      "referenced_values": {
+        "adx_5m": 27.2,
+        "ema20_5m": 2949,
+        "ema50_5m": 2935,
+        "net_rr_ratio": 2.05,
+        "relative_volume": 1.85,
+        "rsi_5m": 49.5,
+        "sector_roc_5": 0.45,
+        "stop_loss": 2930,
+        "target": 2990
+      },
+      "explanation": "RELIANCE trend_pullback setup is supported by BULLISH_ALIGNED multi-timeframe alignment, BULLISH Nifty direction, positive ENERGY sector ROC (0.45), strong relative volume (1.85), and 5m trend structure (ema20_5m 2949.0 > ema50_5m 2935.0, adx_5m 27.2, rsi_5m 49.5). Strategy qualification is PASSED, risk_eligible is true, and net_rr_ratio is 2.05. Note that recent_completed_candles_5m, support_level, resistance_level, historical_stats, and 1m/15m indicator values are unavailable in the snapshot."
+    },
+    "ai_unavailable_reason": null,
+    "revalidated_safe": true,
+    "revalidation_reason": "AI SUPPORT confirmed and independently revalidated."
+  },
+  "audit_logs": [
+    {
+      "ts_ist": "2026-11-27T16:48:33.269698+05:30",
+      "candidate_id": "e2e-p52-cand-final",
+      "snapshot_id": "e2e-p52-snap-final",
+      "provider": "antigravity-cli:gemini-4-hydrogen-low",
+      "latency_ms": 35652.21,
+      "usage": {
+        "input_tokens": 25969,
+        "output_tokens": 1532,
+        "thinking_tokens": 917,
+        "cache_read_tokens": 0,
+        "total_tokens": 27501
+      },
+      "conversation_id": "dc78d9b4-6584-4735-b9d5-58f77d34c0cc",
+      "assessment": {
+        "candidate_id": "e2e-p52-cand-final",
+        "snapshot_id": "e2e-p52-snap-final",
+        "assessed_at_ist": "2026-11-27T16:48:05+05:30",
+        "assessment": "SUPPORT",
+        "relative_rank": 1,
+        "supporting_evidence": [
+          "mtf_alignment is BULLISH_ALIGNED",
+          "nifty_direction is BULLISH and sector_roc_5 is 0.45",
+          "relative_volume is 1.85",
+          "ema20_5m (2949.0) > ema50_5m (2935.0) with adx_5m at 27.2 and rsi_5m at 49.5",
+          "strategy_qualification is PASSED, risk_eligible is true, and net_rr_ratio is 2.05"
+        ],
+        "contradictory_evidence": [],
+        "identified_risks": [
+          "Support and resistance levels are null, preventing verification of nearby key levels.",
+          "recent_completed_candles_5m is empty and 1m/15m indicator values are not provided in the snapshot.",
+          "data_freshness is REPLAY."
+        ],
+        "missing_information": [
+          "recent_completed_candles_5m",
+          "support_level",
+          "resistance_level",
+          "historical_stats",
+          "1m and 15m indicator values"
+        ],
+        "referenced_values": {
+          "adx_5m": 27.2,
+          "ema20_5m": 2949,
+          "ema50_5m": 2935,
+          "net_rr_ratio": 2.05,
+          "relative_volume": 1.85,
+          "rsi_5m": 49.5,
+          "sector_roc_5": 0.45,
+          "stop_loss": 2930,
+          "target": 2990
+        },
+        "explanation": "RELIANCE trend_pullback setup is supported by BULLISH_ALIGNED multi-timeframe alignment, BULLISH Nifty direction, positive ENERGY sector ROC (0.45), strong relative volume (1.85), and 5m trend structure (ema20_5m 2949.0 > ema50_5m 2935.0, adx_5m 27.2, rsi_5m 49.5). Strategy qualification is PASSED, risk_eligible is true, and net_rr_ratio is 2.05. Note that recent_completed_candles_5m, support_level, resistance_level, historical_stats, and 1m/15m indicator values are unavailable in the snapshot."
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "label": "gemini-4-hydrogen-low",
+    "wall_clock_ms": 43389.58,
+    "valid_structured": true,
+    "assessment": "REJECT",
+    "error": null,
+    "usage": {
+      "input_tokens": 25968,
+      "output_tokens": 1409,
+      "thinking_tokens": 880,
+      "cache_read_tokens": 0,
+      "total_tokens": 27377
+    },
+    "conversation_id": "06dd8cc4-50be-4597-938f-cf9b8a181203"
+  },
+  {
+    "label": "gemini-4-hydrogen-medium",
+    "wall_clock_ms": 39420.37,
+    "valid_structured": true,
+    "assessment": "REJECT",
+    "error": null,
+    "usage": {
+      "input_tokens": 25969,
+      "output_tokens": 2724,
+      "thinking_tokens": 1787,
+      "cache_read_tokens": 0,
+      "total_tokens": 28693
+    },
+    "conversation_id": "da9c6bc6-7f6f-487e-8784-d11d722bf6d0"
+  },
+  {
+    "label": "gemini-4-hydrogen-high",
+    "wall_clock_ms": 67918.07,
+    "valid_structured": true,
+    "assessment": "REJECT",
+    "error": null,
+    "usage": {
+      "input_tokens": 30196,
+      "output_tokens": 5359,
+      "thinking_tokens": 3133,
+      "cache_read_tokens": 25971,
+      "total_tokens": 35555
+    },
+    "conversation_id": "06e3d9f7-8347-4447-b2aa-26934f43cab7"
+  },
+  {
+    "label": "gemini-4-hydrogen-low (persistent session)",
+    "wall_clock_ms": 29309.14,
+    "valid_structured": true,
+    "assessment": "REJECT",
+    "error": null,
+    "usage": {
+      "input_tokens": 28221,
+      "output_tokens": 1947,
+      "thinking_tokens": 913,
+      "cache_read_tokens": 25969,
+      "total_tokens": 30168
+    },
+    "conversation_id": "06dd8cc4-50be-4597-938f-cf9b8a181203"
+  }
+]

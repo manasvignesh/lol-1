@@ -1,0 +1,48 @@
+{
+  "ledger": {
+    "session_date": "2026-12-01",
+    "opening_capital_inr": 500000.0,
+    "available_capital_inr": 499772.61,
+    "reserved_capital_inr": 0.0,
+    "deployed_capital_inr": 0.0,
+    "realized_pnl_inr": -227.39,
+    "unrealized_pnl_inr": 0.0,
+    "estimated_charges_inr": 230.32,
+    "realized_charges_inr": 227.39,
+    "remaining_daily_risk_allowance_inr": 14772.61,
+    "closing_capital_inr": 499772.61
+  },
+  "invariant_valid": true,
+  "positions": [
+    {
+      "position_id": "ADANIENT:trend_pullback:1796098470:1",
+      "session_date": "2026-12-01",
+      "instrument_key": "NSE_EQ|INE423A01024",
+      "symbol": "ADANIENT",
+      "strategy_id": "trend_pullback",
+      "sector": "METALS",
+      "state": "CLOSED",
+      "signal_tier": "RESEARCH_SIMULATION",
+      "proposed_entry_price": 502.43,
+      "proposed_qty": 995,
+      "proposed_stop_loss": 497.03,
+      "proposed_target": 512.09,
+      "trailing_stop_loss": null,
+      "reserved_capital_inr": 499917.85,
+      "planned_risk_inr": 5598.97,
+      "reservation_expires_at_ist": "2026-12-01T09:54:30+05:30",
+      "max_hold_until_ist": "2026-12-01T11:44:30+05:30",
+      "confirmed_entry_price": 502.05,
+      "confirmed_qty": 995,
+      "deployed_capital_inr": 499539.75,
+      "entry_confirmed_at_ist": "2026-12-01T09:44:30+05:30",
+      "exit_reason": "EOD_CLOSE",
+      "confirmed_exit_price": 502.05,
+      "exit_confirmed_at_ist": "2026-12-01T15:20:00+05:30",
+      "realized_gross_pnl_inr": 0.0,
+      "realized_net_pnl_inr": -227.39,
+      "realized_charges_inr": 227.39,
+      "notes": "Entry confirmed"
+    }
+  ]
+}

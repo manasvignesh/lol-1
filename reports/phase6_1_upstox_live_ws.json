@@ -1,0 +1,28 @@
+{
+  "universe_source": "cache",
+  "subscribed_keys": 51,
+  "instruments_with_ticks": 50,
+  "nifty50_index_ticks": 698,
+  "total_ticks": 3635,
+  "completed_1m_bars": 51,
+  "statuses": [
+    "CONNECTING",
+    "CONNECTED"
+  ],
+  "candle_parity_sample": {
+    "ts_ist": "2026-12-01T10:20:00+05:30",
+    "local_ohlc": [
+      1379.2,
+      1380.0,
+      1379.2,
+      1379.6
+    ],
+    "official_ohlc": [
+      1379.8,
+      1380.0,
+      1379.0,
+      1379.6
+    ],
+    "close_diff": 0.0
+  }
+}

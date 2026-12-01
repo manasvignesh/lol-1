@@ -1,0 +1,31 @@
+{
+  "user_id": 6591738519,
+  "chat_id": 6591738519,
+  "messages_sent": 3,
+  "latency_records": [
+    {
+      "event_id": "p61-exit-1795785404",
+      "priority": 0,
+      "detection_to_creation_ms": 8.39,
+      "creation_to_dispatch_ms": 0.0,
+      "api_ack_ms": 734.99,
+      "device_delivery_ms": null
+    },
+    {
+      "event_id": "p61-health-1795785404",
+      "priority": 1,
+      "detection_to_creation_ms": 0.0,
+      "creation_to_dispatch_ms": 743.6,
+      "api_ack_ms": 435.52,
+      "device_delivery_ms": null
+    },
+    {
+      "event_id": "p61-entry-1795785404",
+      "priority": 2,
+      "detection_to_creation_ms": 8.39,
+      "creation_to_dispatch_ms": 1171.36,
+      "api_ack_ms": 406.33,
+      "device_delivery_ms": null
+    }
+  ]
+}

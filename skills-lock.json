@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "beenhere": {
+      "source": "manasvignesh/BeenHere",
+      "commit": "d53c86556e89d9e00156d14f38f84519c94d0486",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "68196ebe4e5fcf1e94117cf8460bc0081d6490f7f7e9efe47305652f82c22068"
+    }
+  }
+}

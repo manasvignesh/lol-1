@@ -1,0 +1,23 @@
+{
+  "messages_dispatched": 2,
+  "sample_entry_notification": "[RESEARCH / PAPER TRADING ONLY \u2014 NO REAL-MONEY ORDERS]\nSymbol: ADANIENT (NSE_EQ|INE423A01024)\nStrategy: trend_pullback (RESEARCH_SIMULATION)\nMarket Time: 2026-12-01 09:29:30 IST\nEntry Range: \u20b9501.56 \u2013 \u20b9502.56\nSuggested Qty: 170 shares\nRequired Capital: \u20b985,414.80\nStop-Loss: \u20b9497.04 | Target: \u20b9512.10\nEst. Charges: \u20b978.48\nPotential Net Profit: \u20b91,563.72\nPlanned Loss (incl. costs): \u20b9995.74\nNet R:R Ratio: 1.57\nTechnical Reasoning: 5m trend pullback\nAI Assessment: SUPPORT \u2014 Mocked Hydrogen Low research support.\nExpires At: 09:44:30 IST",
+  "sample_exit_notification": "[URGENT EXIT ALERT \u2014 RESEARCH / PAPER TRADING]\nSymbol: ADANIENT | Reason: TARGET_ACHIEVED\nTime: 09:32:30 IST\nConfirmed Entry: \u20b9502.06 \u00d7 170 shares\nCurrent Price: \u20b9513.10\nEst. Gross P&L: \u20b91,876.80 | Est. Net P&L: \u20b91,798.27\nNote: Notification does NOT execute a broker exit. Confirm simulated exit below.",
+  "latency_records": [
+    {
+      "event_id": "entry:ADANIENT:trend_pullback:1796097570:1",
+      "priority": 2,
+      "detection_to_creation_ms": 4683056.14,
+      "creation_to_dispatch_ms": 0.0,
+      "api_ack_ms": 0.0,
+      "device_delivery_ms": null
+    },
+    {
+      "event_id": "exit:ADANIENT:trend_pullback:1796097570:1",
+      "priority": 0,
+      "detection_to_creation_ms": 4503057.15,
+      "creation_to_dispatch_ms": 0.0,
+      "api_ack_ms": 0.0,
+      "device_delivery_ms": null
+    }
+  ]
+}
