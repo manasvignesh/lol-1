@@ -55,5 +55,28 @@
         "sha256": "d277bc7a8eff0551901befe3d4b6cfcded59ddb7500ec761d0ce88cdacb905cf"
       }
     ]
+  },
+  "nse_historical_50_12m.db": {
+    "mode": "gzip_chunks",
+    "size_bytes": 1608273920,
+    "sha256": "6c851ae281345b608d13d47cb81b2d75e2d29c252dd2a2f279b2285a5de7b6b7",
+    "compressed_bytes": 198249012,
+    "parts": [
+      {
+        "name": "nse_historical_50_12m.db.gz.part00",
+        "size_bytes": 78643200,
+        "sha256": "ca84af018c303bc6f947f954fa7a9c6b3a06d05c4b32b77f217f032439eef08b"
+      },
+      {
+        "name": "nse_historical_50_12m.db.gz.part01",
+        "size_bytes": 78643200,
+        "sha256": "7f7df1e1a605b2c9a3029fbc101d7e2cdf88bd8d588b1958984d514f8213e249"
+      },
+      {
+        "name": "nse_historical_50_12m.db.gz.part02",
+        "size_bytes": 40962612,
+        "sha256": "2ecc747bfd659b7f65395d45dba13c6b2bfda6a17cb0adcb8195293a6896333d"
+      }
+    ]
   }
 }
