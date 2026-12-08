@@ -1,0 +1,98 @@
+{
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario": "target_exit",
+      "passed": true,
+      "simulator": {
+        "qty": 80,
+        "capital_allocated": 80060.0,
+        "planned_risk_inr": 995.01,
+        "statutory_charges_inr": 76.62,
+        "net_pnl_inr": 1801.78,
+        "final_capital_inr": 101801.78,
+        "exit_reason": "TARGET"
+      },
+      "live_risk_engine": {
+        "qty": 80,
+        "reserved_capital_inr": 80060.0,
+        "planned_risk_inr": 995.01,
+        "realized_charges_inr": 76.62,
+        "realized_net_pnl_inr": 1801.78,
+        "available_capital_inr": 101801.78,
+        "mode": "research_paper"
+      },
+      "diffs": {
+        "qty_diff": 0,
+        "capital_reserved_diff": 0.0,
+        "planned_risk_diff": 0.0,
+        "charges_diff": 0.0,
+        "net_pnl_diff": 0.0,
+        "available_capital_diff": 0.0,
+        "daily_loss_diff": 0.0
+      }
+    },
+    {
+      "scenario": "intraday_sl_exit",
+      "passed": true,
+      "simulator": {
+        "qty": 80,
+        "capital_allocated": 80060.0,
+        "planned_risk_inr": 995.01,
+        "statutory_charges_inr": 75.81,
+        "net_pnl_inr": -995.01,
+        "final_capital_inr": 99004.99,
+        "exit_reason": "STOP_LOSS"
+      },
+      "live_risk_engine": {
+        "qty": 80,
+        "reserved_capital_inr": 80060.0,
+        "planned_risk_inr": 995.01,
+        "realized_charges_inr": 75.81,
+        "realized_net_pnl_inr": -995.01,
+        "available_capital_inr": 99004.99,
+        "mode": "research_paper"
+      },
+      "diffs": {
+        "qty_diff": 0,
+        "capital_reserved_diff": 0.0,
+        "planned_risk_diff": 0.0,
+        "charges_diff": 0.0,
+        "net_pnl_diff": 0.0,
+        "available_capital_diff": 0.0,
+        "daily_loss_diff": 0.0
+      }
+    },
+    {
+      "scenario": "gap_sl_exit",
+      "passed": true,
+      "simulator": {
+        "qty": 80,
+        "capital_allocated": 80060.0,
+        "planned_risk_inr": 995.01,
+        "statutory_charges_inr": 75.12,
+        "net_pnl_inr": -3392.72,
+        "final_capital_inr": 96607.28,
+        "exit_reason": "STOP_LOSS_GAP"
+      },
+      "live_risk_engine": {
+        "qty": 80,
+        "reserved_capital_inr": 80060.0,
+        "planned_risk_inr": 995.01,
+        "realized_charges_inr": 75.12,
+        "realized_net_pnl_inr": -3392.72,
+        "available_capital_inr": 96607.28,
+        "mode": "research_paper"
+      },
+      "diffs": {
+        "qty_diff": 0,
+        "capital_reserved_diff": 0.0,
+        "planned_risk_diff": 0.0,
+        "charges_diff": 0.0,
+        "net_pnl_diff": 0.0,
+        "available_capital_diff": 0.0,
+        "daily_loss_diff": 0.0
+      }
+    }
+  ]
+}

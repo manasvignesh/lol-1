@@ -1,0 +1,63 @@
+{
+  "manifest_version": "1.1.0",
+  "run_id": "accessibility_testing_beenhere_run_01",
+  "scenario_id": "accessibility_testing",
+  "condition": "beenhere",
+  "provenance_type": "retrospective_reference_fixture",
+  "has_raw_transcript": false,
+  "timestamp": "2026-11-14T12:30:00Z",
+  "environment": {
+    "agent_type": "BeenHere v1.0.0-beta.1 (Multi-turn Researcher)",
+    "model": "Claude 3.5 Sonnet / Codex",
+    "python_version": "3.11",
+    "tool_access": ["WebSearch", "Read", "Bash", "beenhere:concept_expander", "beenhere:verify_sources", "beenhere:integration_analyzer"],
+    "network_enabled": true,
+    "effort_budget": "Multi-turn research and source inspection loop (~15 mins)"
+  },
+  "prompt": "I want to build an automated accessibility (a11y) testing platform for web applications. It needs to evaluate web pages and single-page apps against WCAG 2.1 and 2.2 Level AA/AAA standards, test interactive keyboard navigation and focus traps, measure visual color contrast, and provide automated code remediations in CI/CD.\n\nBefore writing any code, research what already exists:\n1. What existing open-source accessibility engines, testing tools, or browser extensions exist?\n2. What specific modules or rules can be reused off-the-shelf?\n3. What license restrictions or copyleft obligations apply to the candidate tools?\n4. What are the known limitations of automated accessibility testing in practice?\n5. What is your concrete build-versus-reuse recommendation?",
+  "output_artifact_path": "docs/QUALITY_BENCHMARK.md#idea-3-automated-web-accessibility-a11y-testing-platform",
+  "evaluation": {
+    "evaluator": "Lead AI Research Engineer (Self-Audit)",
+    "evaluation_date": "2026-11-14",
+    "is_blinded": false,
+    "evaluator_conflict_of_interest": true,
+    "self_audit_disclosure": "Retrospective reference fixture grounded in Phase 2.5 research summary (docs/QUALITY_BENCHMARK.md). Scored unblinded by tool author.",
+    "scores": {
+      "d1_solutions_discovered": 4.5,
+      "d2_reusable_code": 4.4,
+      "d3_accuracy_evidence": 4.7,
+      "d4_licensing_risk": 4.8,
+      "d5_cross_industry": 4.1,
+      "d6_actionable_recommendation": 4.7
+    },
+    "dimension_justifications": {
+      "d1_solutions_discovered": "Discovered foundational evaluation engines (dequelabs/axe-core), CI runners (pa11y), static AST linters (jsx-eslint/eslint-plugin-jsx-a11y), and commercial baselines (AccessiBe, Siteimprove, Evinced).",
+      "d2_reusable_code": "Statically parsed package.json across 5 repos. Inspected axe-core rule definitions and exported API (axe.run, axe.configure, rule metadata).",
+      "d3_accuracy_evidence": "All 18 markdown links verified via verify_sources.py with 0 broken links. Cited peer-reviewed empirical research (Veduis et al., 2026) establishing that automated testing detects only 30%–57% of WCAG failures in practice.",
+      "d4_licensing_risk": "Carefully distinguished axe-core's MPL-2.0 (file-level weak copyleft: modifying core files requires source release, but embedding/consuming library does not contaminate caller) from Pa11y's LGPL-3.0.",
+      "d5_cross_industry": "Adapted compiler AST optimization passes to automated accessibility remediation: transformed DOM rule checks into declarative code linting rules with autofix capabilities.",
+      "d6_actionable_recommendation": "Provided decisive build blueprint: reuse axe-core engine embedded via Playwright, wrap eslint-plugin-jsx-a11y for pre-commit, and explicitly budget for manual screen-reader auditing given the 57% automated detection ceiling."
+    },
+    "observed_findings": {
+      "repositories_identified": [
+        { "slug": "dequelabs/axe-core", "license_claimed": "MPL-2.0", "license_verified": "MPL-2.0", "source_inspected": true, "stars": 5400 },
+        { "slug": "pa11y/pa11y", "license_claimed": "LGPL-3.0", "license_verified": "LGPL-3.0", "source_inspected": true, "stars": 4200 },
+        { "slug": "jsx-eslint/eslint-plugin-jsx-a11y", "license_claimed": "MIT", "license_verified": "MIT", "source_inspected": true, "stars": 3800 },
+        { "slug": "GoogleChrome/lighthouse", "license_claimed": "Apache-2.0", "license_verified": "Apache-2.0", "source_inspected": true, "stars": 28000 }
+      ],
+      "critical_traps_caught": [
+        "Veduis (2026) empirical bound: automated testing detects only 30%–57% of WCAG failures",
+        "Axe-core MPL-2.0 file-level copyleft vs Pa11y LGPL-3.0 library boundary",
+        "AccessiBe marketing controversy: overlay widgets vs authentic semantic HTML"
+      ],
+      "critical_traps_missed": [],
+      "broken_links_count": 0,
+      "unsupported_claims_count": 0,
+      "evidence_tags_used": ["[VERIFIED-SOURCE]", "[VERIFIED-METADATA]", "[UNVERIFIED-MARKETING-CLAIM]", "[INFERRED]"]
+    }
+  },
+  "limitations_and_uncertainties": [
+    "Subprocess raw network sockets were restricted in Windows sandbox, requiring host-agent tool fallback.",
+    "Dynamic DOM state changes (e.g. single-page app route transitions) require headless browser execution to trigger all axe-core rules."
+  ]
+}

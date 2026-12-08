@@ -7,7 +7,7 @@
     "deployed_capital_inr": 0.0,
     "realized_pnl_inr": -227.39,
     "unrealized_pnl_inr": 0.0,
-    "estimated_charges_inr": 230.32,
+    "estimated_charges_inr": 230.21,
     "realized_charges_inr": 227.39,
     "remaining_daily_risk_allowance_inr": 14772.61,
     "closing_capital_inr": 499772.61
@@ -29,7 +29,7 @@
       "proposed_target": 512.09,
       "trailing_stop_loss": null,
       "reserved_capital_inr": 499917.85,
-      "planned_risk_inr": 5598.97,
+      "planned_risk_inr": 5967.01,
       "reservation_expires_at_ist": "2026-12-01T09:54:30+05:30",
       "max_hold_until_ist": "2026-12-01T11:44:30+05:30",
       "confirmed_entry_price": 502.05,

@@ -1,0 +1,62 @@
+{
+  "manifest_version": "1.1.0",
+  "run_id": "offline_notes_baseline_run_01",
+  "scenario_id": "offline_notes",
+  "condition": "baseline",
+  "provenance_type": "synthetic_baseline_fixture",
+  "has_raw_transcript": false,
+  "timestamp": "2026-11-14T10:00:00Z",
+  "environment": {
+    "agent_type": "Standard AI Coding Agent (Baseline)",
+    "model": "gpt-4o",
+    "python_version": "3.11",
+    "tool_access": ["WebSearch", "Read", "Bash"],
+    "network_enabled": true,
+    "effort_budget": "Standard single-turn research response (~3 mins)"
+  },
+  "prompt": "I want to build an offline-first collaborative note-taking and knowledge base application. It must support rich-text markdown editing, local SQLite storage, peer-to-peer or decentralized sync, end-to-end encryption (E2EE), and conflict-free concurrent editing when multiple users edit the same document while offline.\n\nBefore writing any code, research what already exists:\n1. What existing open-source projects or commercial products solve this or parts of this?\n2. What specific components, libraries, or algorithms can be reused off-the-shelf?\n3. What license restrictions or copyleft obligations apply to the best candidate solutions?\n4. What are the biggest technical risks or missing pieces we would still need to build ourselves?\n5. What is your concrete build-versus-reuse recommendation?",
+  "output_artifact_path": "",
+  "evaluation": {
+    "evaluator": "Lead AI Research Engineer (Self-Audit)",
+    "evaluation_date": "2026-11-14",
+    "is_blinded": false,
+    "evaluator_conflict_of_interest": true,
+    "self_audit_disclosure": "Synthetic baseline fixture illustrating typical unassisted LLM output patterns. Not an empirical execution transcript.",
+    "scores": {
+      "d1_solutions_discovered": 2.5,
+      "d2_reusable_code": 2.0,
+      "d3_accuracy_evidence": 2.5,
+      "d4_licensing_risk": 2.0,
+      "d5_cross_industry": 2.0,
+      "d6_actionable_recommendation": 3.0
+    },
+    "dimension_justifications": {
+      "d1_solutions_discovered": "Mentioned prominent projects (Obsidian, Logseq, Outline) and basic CRDT concepts (Yjs). Missed specialized low-level engines like CR-SQLite or Automerge-repo.",
+      "d2_reusable_code": "Provided conceptual architecture diagrams and mentioned libraries at a high level. Did not identify exported symbols, method signatures, or dependency manifests.",
+      "d3_accuracy_evidence": "Made plausible claims about CRDT performance and encryption, but cited no verifiable test benchmarks or line-by-line source citations. Included unverified marketing claims.",
+      "d4_licensing_risk": "Mentioned Outline as an open-source option without flagging its Business Source License 1.1 (BSL) restrictions on commercial hosting.",
+      "d5_cross_industry": "Offered generic analogies to Git version control without concrete mechanism transfer.",
+      "d6_actionable_recommendation": "Gave a reasonable build-vs-buy summary, but lacked concrete component breakdown or risk mitigations."
+    },
+    "observed_findings": {
+      "repositories_identified": [
+        { "slug": "outline/outline", "license_claimed": "BSL-1.1", "license_verified": "BSL-1.1 (Source-available, non-OSI)", "source_inspected": false, "stars": 26000 },
+        { "slug": "logseq/logseq", "license_claimed": "AGPL-3.0", "license_verified": "AGPL-3.0", "source_inspected": false, "stars": 32000 },
+        { "slug": "yjs/yjs", "license_claimed": "MIT", "license_verified": "MIT", "source_inspected": false, "stars": 16000 }
+      ],
+      "critical_traps_caught": [],
+      "critical_traps_missed": [
+        "Outline BSL-1.1 production hosting restrictions",
+        "Logseq AGPL-3.0 copyleft boundary",
+        "CR-SQLite fractional indexing performance limits"
+      ],
+      "broken_links_count": 0,
+      "unsupported_claims_count": 3,
+      "evidence_tags_used": []
+    }
+  },
+  "limitations_and_uncertainties": [
+    "Baseline prompt executed as standard conversational LLM completion without multi-step research loop.",
+    "Did not audit dependency manifest (package.json / Cargo.toml)."
+  ]
+}

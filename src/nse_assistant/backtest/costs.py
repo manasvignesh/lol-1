@@ -77,6 +77,7 @@ class NSECostModel:
         entry_slippage_inr: float = 0.0,
         exit_slippage_inr: float = 0.0,
         spread_cost_inr: float = 0.0,
+        friction_included_in_prices: bool = False,
     ) -> CostBreakdown:
         """Compute exact gross P&L, itemized Indian taxes/brokerage, and net P&L."""
         sched = self.schedule_for_date(trade_date)
@@ -100,7 +101,8 @@ class NSECostModel:
         )
         friction = round(entry_slippage_inr + exit_slippage_inr + spread_cost_inr, 2)
         gross_pnl = round((exit_price - entry_price) * qty, 2)
-        net_pnl = round(gross_pnl - total_stat - friction, 2)
+        extra_friction = 0.0 if friction_included_in_prices else friction
+        net_pnl = round(gross_pnl - total_stat - extra_friction, 2)
 
         return CostBreakdown(
             gross_pnl=gross_pnl,

@@ -1,6 +1,6 @@
 """Core domain models for market data, candles, instruments, and system health."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import StrEnum
 from zoneinfo import ZoneInfo
 
@@ -81,6 +81,11 @@ class CandleBar(BaseModel):
         if value.tzinfo is None:
             return value.replace(tzinfo=IST)
         return value.astimezone(IST)
+
+    @property
+    def completed_at_ist(self) -> datetime:
+        """Exact IST timestamp when this candle completes and becomes observable."""
+        return self.ts_ist + timedelta(minutes=self.timeframe.minutes)
 
 
 class FeedStatus(StrEnum):

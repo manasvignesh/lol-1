@@ -75,23 +75,38 @@ class PositionSizer:
                 ),
             )
 
-        # Refine downward so planned loss + estimated round-trip charges <= risk_budget_inr
+        # Refine downward so planned loss + estimated round-trip charges & exit friction <= risk_budget_inr
         # and capital required + entry charges <= available_capital_inr
+        exit_friction_mult = (self.slippage_pct + self.half_spread_pct) / 100.0
         while qty > 0:
+            est_entry_slip = round(entry_price * (self.slippage_pct / 100.0) * qty, 4)
+            est_entry_spread = round(entry_price * (self.half_spread_pct / 100.0) * qty, 4)
+            est_exit_slip = round(stop_loss * (self.slippage_pct / 100.0) * qty, 4)
+            est_exit_spread = round(stop_loss * (self.half_spread_pct / 100.0) * qty, 4)
+            est_fill_exit_at_sl = max(0.05, round(stop_loss * (1.0 - exit_friction_mult), 2))
             sl_costs = self.cost_model.calculate_round_trip(
                 trade_date=trade_date,
                 qty=qty,
                 entry_price=eff_entry,
-                exit_price=stop_loss,
+                exit_price=est_fill_exit_at_sl,
+                entry_slippage_inr=est_entry_slip,
+                exit_slippage_inr=est_exit_slip,
+                spread_cost_inr=est_entry_spread + est_exit_spread,
+                friction_included_in_prices=True,
             )
-            planned_loss_with_costs = (eff_entry - stop_loss) * qty + sl_costs.total_statutory_and_brokerage
+            planned_loss_with_costs = abs(min(0.0, sl_costs.net_pnl))
             capital_needed = qty * eff_entry + sl_costs.buy_brokerage + sl_costs.stamp_duty
             if planned_loss_with_costs <= risk_budget_inr and capital_needed <= available_capital_inr:
+                est_tgt_exit = max(0.05, round(target * (1.0 - exit_friction_mult), 2))
                 tgt_costs = self.cost_model.calculate_round_trip(
                     trade_date=trade_date,
                     qty=qty,
                     entry_price=eff_entry,
-                    exit_price=target,
+                    exit_price=est_tgt_exit,
+                    entry_slippage_inr=est_entry_slip,
+                    exit_slippage_inr=round(target * (self.slippage_pct / 100.0) * qty, 4),
+                    spread_cost_inr=est_entry_spread + round(target * (self.half_spread_pct / 100.0) * qty, 4),
+                    friction_included_in_prices=True,
                 )
                 net_reward = tgt_costs.net_pnl
                 net_rr = round(net_reward / planned_loss_with_costs, 2) if planned_loss_with_costs > 0 else 0.0

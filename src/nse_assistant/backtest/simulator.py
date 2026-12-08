@@ -1,4 +1,4 @@
-"""Event-driven chronological backtesting engine reusing Phase 2 AnalysisPipeline."""
+"""Event-driven chronological backtesting engine reusing Phase 2 AnalysisPipeline & Phase 4 PositionSizer."""
 
 from collections import defaultdict
 from dataclasses import dataclass
@@ -11,6 +11,7 @@ from nse_assistant.analysis.pipeline import AnalysisPipeline
 from nse_assistant.analysis.ranker import DataFreshness, OpportunityCandidate
 from nse_assistant.backtest.costs import CostBreakdown, NSECostModel
 from nse_assistant.models import CandleBar, InstrumentInfo, Timeframe
+from nse_assistant.risk.sizing import PositionSizer
 from nse_assistant.strategies.base import Strategy, TradeDirection
 
 
@@ -56,6 +57,8 @@ class TradeRecord(BaseModel):
     target: float
     exit_reason: ExitReason
     capital_allocated: float
+    planned_risk_inr: float = 0.0
+    risk_budget_inr: float = 0.0
     costs: CostBreakdown
 
 
@@ -69,6 +72,8 @@ class _OpenPosition:
     entry_slippage_inr: float
     entry_spread_inr: float
     capital_allocated: float
+    planned_risk_inr: float
+    risk_budget_inr: float
 
 
 class BacktestResult(BaseModel):
@@ -84,7 +89,7 @@ class BacktestResult(BaseModel):
 
 
 class EventDrivenBacktester:
-    """Chronological simulator reusing Phase 2 AnalysisPipeline with zero look-ahead."""
+    """Chronological simulator with explicit candle-completion semantics and unified PositionSizer."""
 
     def __init__(
         self,
@@ -93,6 +98,11 @@ class EventDrivenBacktester:
     ) -> None:
         self.config = config or BacktestConfig()
         self.cost_model = cost_model or NSECostModel(cost_multiplier=self.config.cost_multiplier)
+        self.sizer = PositionSizer(
+            cost_model=self.cost_model,
+            slippage_pct=self.config.slippage_pct,
+            half_spread_pct=self.config.half_spread_pct,
+        )
 
     def run(
         self,
@@ -101,7 +111,7 @@ class EventDrivenBacktester:
         strategies: list[Strategy] | None = None,
         data_label: str = "HISTORICAL",
     ) -> BacktestResult:
-        """Replay completed bars chronologically and simulate manual-delay execution."""
+        """Replay completed bars strictly at their completion timestamps (zero look-ahead)."""
         pipeline = AnalysisPipeline(strategies=strategies)
         available_capital = self.config.initial_capital
         open_positions: dict[str, _OpenPosition] = {}
@@ -112,23 +122,34 @@ class EventDrivenBacktester:
         signals_generated = 0
         skipped_capital = 0
 
-        bars_by_ts: dict[datetime, list[CandleBar]] = defaultdict(list)
+        # Deduplicate bars by (instrument_key, timeframe, ts_ist)
+        dedup_map: dict[tuple[str, Timeframe, datetime], CandleBar] = {}
         for b in bars:
             if b.is_complete:
-                bars_by_ts[b.ts_ist].append(b)
+                dedup_map[(b.instrument_key, b.timeframe, b.ts_ist)] = b
 
-        ordered_timestamps = sorted(bars_by_ts.keys())
+        has_m1 = any(b.timeframe == Timeframe.M1 for b in dedup_map.values())
+        exec_by_open: dict[datetime, dict[str, CandleBar]] = defaultdict(dict)
+        completed_by_ts: dict[datetime, list[CandleBar]] = defaultdict(list)
+        completed_exec_by_ts: dict[datetime, dict[str, CandleBar]] = defaultdict(dict)
+
+        for b in dedup_map.values():
+            comp_ts = b.completed_at_ist
+            completed_by_ts[comp_ts].append(b)
+            if (has_m1 and b.timeframe == Timeframe.M1) or not has_m1:
+                exec_by_open[b.ts_ist][b.instrument_key] = b
+                completed_exec_by_ts[comp_ts][b.instrument_key] = b
+
+        ordered_timestamps = sorted(set(exec_by_open.keys()) | set(completed_by_ts.keys()))
         last_bar_by_key: dict[str, CandleBar] = {}
 
         for ts in ordered_timestamps:
-            step_bars = bars_by_ts[ts]
-            m1_bars = {b.instrument_key: b for b in step_bars if b.timeframe == Timeframe.M1}
-            finest_bars = m1_bars if m1_bars else {b.instrument_key: b for b in step_bars}
-            last_bar_by_key.update(finest_bars)
-
-            # 1. Evaluate exits on open positions using current bar
+            # 1. Check exits for open positions using execution bars that just completed at `ts`
+            finished_exec = completed_exec_by_ts.get(ts, {})
+            if finished_exec:
+                last_bar_by_key.update(finished_exec)
             for key in list(open_positions.keys()):
-                bar = finest_bars.get(key)
+                bar = finished_exec.get(key)
                 if bar is None:
                     continue
                 pos = open_positions[key]
@@ -137,77 +158,111 @@ class EventDrivenBacktester:
                     continue
                 raw_exit_px, reason = exit_info
                 trade_seq += 1
-                rec, net_proceeds = self._close_position(pos, bar.ts_ist, raw_exit_px, reason)
+                rec, _ = self._close_position(pos, ts, raw_exit_px, reason)
                 trades.append(rec)
-                available_capital += pos.capital_allocated + rec.costs.net_pnl
+                available_capital = round(
+                    available_capital + pos.capital_allocated + rec.costs.net_pnl, 2
+                )
                 open_positions.pop(key, None)
 
-            # 2. Execute pending entries generated on prior bars (strictly no look-ahead)
-            if pending_entries:
+            # 2. Feed ONLY candles whose completed_at_ist == ts (deterministic M1 -> M5 -> M15 order)
+            step_completed = completed_by_ts.get(ts, [])
+            if step_completed:
+                step_completed_sorted = sorted(
+                    step_completed,
+                    key=lambda b: (b.timeframe.minutes, b.instrument_key, b.ts_ist),
+                )
+                newly_qualified = pipeline.process_completed_bars(
+                    step_completed_sorted,
+                    instruments,
+                    freshness=DataFreshness.REPLAY,
+                    now_ist=ts,
+                )
+                for sig in newly_qualified:
+                    signals_generated += 1
+                    pending_entries.append(sig.candidate)
+
+            # 3. Execute pending entries on the 1m bar opening at `ts` (after signal completion)
+            open_exec = exec_by_open.get(ts, {})
+            if pending_entries and open_exec:
+                remaining_pending: list[OpportunityCandidate] = []
                 for cand in pending_entries:
                     if self.config.long_only and cand.direction != TradeDirection.LONG:
                         continue
                     if cand.instrument_key in open_positions:
                         continue
+                    if ts >= cand.expires_at_ist or ts.time() >= self.config.eod_square_off_time:
+                        continue
                     if len(open_positions) >= self.config.max_simultaneous_positions:
                         skipped_capital += 1
                         continue
-                    if ts >= cand.expires_at_ist or ts.time() >= self.config.eod_square_off_time:
-                        continue
-                    bar = finest_bars.get(cand.instrument_key)
+                    bar = open_exec.get(cand.instrument_key)
                     if bar is None:
+                        remaining_pending.append(cand)
                         continue
 
-                    entry_px, slip_per_share, spread_per_share = self._compute_entry_fill(bar)
-                    if entry_px <= cand.stop_loss:
-                        continue
-
-                    risk_budget = self.config.initial_capital * (self.config.risk_per_trade_pct / 100.0)
-                    risk_per_share = max(entry_px - cand.stop_loss, 0.05)
-                    qty_by_risk = int(risk_budget // risk_per_share)
-                    qty_by_cash = int(available_capital // entry_px)
-                    qty = min(qty_by_risk, qty_by_cash)
-                    if qty <= 0:
+                    base_entry = self._compute_delayed_open(bar)
+                    current_equity = available_capital + sum(
+                        p.capital_allocated for p in open_positions.values()
+                    )
+                    risk_budget = round(
+                        current_equity * (self.config.risk_per_trade_pct / 100.0), 2
+                    )
+                    sizing = self.sizer.calculate_size(
+                        trade_date=ts.date(),
+                        available_capital_inr=available_capital,
+                        risk_budget_inr=risk_budget,
+                        entry_price=base_entry,
+                        stop_loss=cand.stop_loss,
+                        target=cand.target,
+                    )
+                    if not sizing.approved or sizing.qty <= 0:
                         skipped_capital += 1
                         continue
 
-                    alloc = round(qty * entry_px, 2)
-                    available_capital -= alloc
+                    alloc = sizing.capital_required_inr
+                    if alloc > available_capital:
+                        skipped_capital += 1
+                        continue
+
+                    available_capital = round(available_capital - alloc, 2)
+                    entry_slip_total = round(
+                        base_entry * (self.config.slippage_pct / 100.0) * sizing.qty, 4
+                    )
+                    entry_spread_total = round(
+                        base_entry * (self.config.half_spread_pct / 100.0) * sizing.qty, 4
+                    )
                     open_positions[cand.instrument_key] = _OpenPosition(
                         trade_id=trade_seq + len(open_positions) + 1,
                         candidate=cand,
-                        qty=qty,
-                        entry_price=entry_px,
+                        qty=sizing.qty,
+                        entry_price=sizing.effective_entry_price,
                         entry_ts_ist=ts,
-                        entry_slippage_inr=slip_per_share * qty,
-                        entry_spread_inr=spread_per_share * qty,
+                        entry_slippage_inr=entry_slip_total,
+                        entry_spread_inr=entry_spread_total,
                         capital_allocated=alloc,
+                        planned_risk_inr=sizing.planned_risk_inr,
+                        risk_budget_inr=risk_budget,
                     )
-                pending_entries = []
+                pending_entries = remaining_pending
 
-            # 3. Feed current completed bars into Phase 2 AnalysisPipeline
-            newly_qualified = pipeline.process_completed_bars(
-                step_bars,
-                instruments,
-                freshness=DataFreshness.REPLAY,
-                now_ist=ts,
+            total_equity = available_capital + sum(
+                p.capital_allocated for p in open_positions.values()
             )
-            for sig in newly_qualified:
-                signals_generated += 1
-                pending_entries.append(sig.candidate)
-
-            total_equity = available_capital + sum(p.capital_allocated for p in open_positions.values())
             equity_curve.append((ts, round(total_equity, 2)))
 
         # Close any remaining open positions at end of dataset
         for key, pos in list(open_positions.items()):
             last_b = last_bar_by_key.get(key)
             if last_b is not None:
+                trade_seq += 1
                 rec, _ = self._close_position(
-                    pos, last_b.ts_ist, last_b.close, ExitReason.END_OF_DATA
+                    pos, last_b.completed_at_ist, last_b.close, ExitReason.END_OF_DATA
                 )
                 trades.append(rec)
-                available_capital += pos.capital_allocated + rec.costs.net_pnl
+                available_capital = round(
+                    available_capital + pos.capital_allocated + rec.costs.net_pnl, 2
+                )
         open_positions.clear()
 
         return BacktestResult(
@@ -220,13 +275,10 @@ class EventDrivenBacktester:
             data_label=data_label,
         )
 
-    def _compute_entry_fill(self, bar: CandleBar) -> tuple[float, float, float]:
+    def _compute_delayed_open(self, bar: CandleBar) -> float:
         delay_frac = min(self.config.reaction_delay_sec / 60.0, 1.0)
         adverse_drift = max(0.0, bar.high - bar.open) * 0.5 * delay_frac
-        base = bar.open + adverse_drift
-        slip = base * (self.config.slippage_pct / 100.0)
-        spread = base * (self.config.half_spread_pct / 100.0)
-        return round(base + slip + spread, 2), slip, spread
+        return round(bar.open + adverse_drift, 2)
 
     def _check_exit(
         self, pos: _OpenPosition, bar: CandleBar
@@ -234,14 +286,12 @@ class EventDrivenBacktester:
         sl = pos.candidate.stop_loss
         tgt = pos.candidate.target
 
-        # 1. Gap through stop-loss on open
         if bar.open <= sl:
             return bar.open, ExitReason.STOP_LOSS_GAP
 
         hit_sl = bar.low <= sl
         hit_tgt = bar.high >= tgt
 
-        # 2. Ambiguous candle touching both SL and target -> conservative SL first
         if hit_sl and hit_tgt:
             return sl, ExitReason.STOP_LOSS_AMBIGUOUS
         if hit_sl:
@@ -271,6 +321,7 @@ class EventDrivenBacktester:
             entry_slippage_inr=pos.entry_slippage_inr,
             exit_slippage_inr=exit_slip * pos.qty,
             spread_cost_inr=pos.entry_spread_inr + (exit_spread * pos.qty),
+            friction_included_in_prices=True,
         )
         rec = TradeRecord(
             trade_id=pos.trade_id,
@@ -289,6 +340,8 @@ class EventDrivenBacktester:
             target=pos.candidate.target,
             exit_reason=reason,
             capital_allocated=pos.capital_allocated,
+            planned_risk_inr=pos.planned_risk_inr,
+            risk_budget_inr=pos.risk_budget_inr,
             costs=costs,
         )
         return rec, pos.capital_allocated + costs.net_pnl

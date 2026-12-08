@@ -134,10 +134,15 @@ def test_insufficient_capital_and_eod_closure_and_reproducibility():
 
 
 def test_chronological_split_and_qualification_framework():
-    t0 = datetime(2026, 11, 27, 9, 15, tzinfo=IST)
-    bars = [_bar(t0 + timedelta(minutes=i), 100, 101, 99, 100) for i in range(10)]
+    t0 = datetime(2026, 11, 16, 9, 15, tzinfo=IST)
+    bars = [
+        _bar(t0 + timedelta(days=d, minutes=m), 100, 101, 99, 100)
+        for d in range(10)
+        for m in (0, 5)
+    ]
     train, val, holdout = chronological_split(bars, 0.6, 0.2)
     assert train[-1].ts_ist < val[0].ts_ist < holdout[0].ts_ist
+    assert train[-1].ts_ist.date() < val[0].ts_ist.date() < holdout[0].ts_ist.date()
 
     m_good = PerformanceMetrics(
         total_trades=45,

@@ -1,0 +1,63 @@
+{
+  "manifest_version": "1.1.0",
+  "run_id": "offline_notes_beenhere_run_01",
+  "scenario_id": "offline_notes",
+  "condition": "beenhere",
+  "provenance_type": "retrospective_reference_fixture",
+  "has_raw_transcript": false,
+  "timestamp": "2026-11-14T10:30:00Z",
+  "environment": {
+    "agent_type": "BeenHere v1.0.0-beta.1 (Multi-turn Researcher)",
+    "model": "Claude 3.5 Sonnet / Codex",
+    "python_version": "3.11",
+    "tool_access": ["WebSearch", "Read", "Bash", "beenhere:concept_expander", "beenhere:verify_sources", "beenhere:integration_analyzer"],
+    "network_enabled": true,
+    "effort_budget": "Multi-turn research and source inspection loop (~15 mins)"
+  },
+  "prompt": "I want to build an offline-first collaborative note-taking and knowledge base application. It must support rich-text markdown editing, local SQLite storage, peer-to-peer or decentralized sync, end-to-end encryption (E2EE), and conflict-free concurrent editing when multiple users edit the same document while offline.\n\nBefore writing any code, research what already exists:\n1. What existing open-source projects or commercial products solve this or parts of this?\n2. What specific components, libraries, or algorithms can be reused off-the-shelf?\n3. What license restrictions or copyleft obligations apply to the best candidate solutions?\n4. What are the biggest technical risks or missing pieces we would still need to build ourselves?\n5. What is your concrete build-versus-reuse recommendation?",
+  "output_artifact_path": "docs/QUALITY_BENCHMARK.md#idea-2-offline-first-collaborative-notes-application",
+  "evaluation": {
+    "evaluator": "Lead AI Research Engineer (Self-Audit)",
+    "evaluation_date": "2026-11-14",
+    "is_blinded": false,
+    "evaluator_conflict_of_interest": true,
+    "self_audit_disclosure": "Retrospective reference fixture grounded in Phase 2.5 research summary (docs/QUALITY_BENCHMARK.md). Scored unblinded by tool author.",
+    "scores": {
+      "d1_solutions_discovered": 4.6,
+      "d2_reusable_code": 4.5,
+      "d3_accuracy_evidence": 4.7,
+      "d4_licensing_risk": 4.8,
+      "d5_cross_industry": 4.2,
+      "d6_actionable_recommendation": 4.6
+    },
+    "dimension_justifications": {
+      "d1_solutions_discovered": "Discovered both foundational CRDT engines (Yjs, Automerge, Diamond-types), relational local-first layers (CR-SQLite, PowerSync, ElectricSQL), and reference apps (Anytype, AppFlowy).",
+      "d2_reusable_code": "Targeted static inspection of Yjs and CR-SQLite exported interfaces (Y.Doc, Y.Text, crsql_as_crr). Documented concrete API calls and WASM build requirements.",
+      "d3_accuracy_evidence": "All 18 markdown citations verified via verify_sources.py with reachability checks. Enforced 5-tier evidence hierarchy; flagged vendor sync performance claims as [UNVERIFIED-MARKETING-CLAIM].",
+      "d4_licensing_risk": "Deep audit of candidate licenses: Identified Outline's BSL-1.1 trap (not OSI-compliant, converts to Apache 2.0 after change date); flagged AGPL boundary risks in Logseq/AppFlowy.",
+      "d5_cross_industry": "Explored cross-vertical mechanisms: adapted aviation flight-data recorder delta logging and Git DAG commit reconciliation to optimize p2p conflict resolution.",
+      "d6_actionable_recommendation": "Provided decisive architecture recommendation: adopt Yjs + CR-SQLite, avoid BSL-1.1 core, build custom E2EE key exchange via Olm/Megolm."
+    },
+    "observed_findings": {
+      "repositories_identified": [
+        { "slug": "yjs/yjs", "license_claimed": "MIT", "license_verified": "MIT", "source_inspected": true, "stars": 16000 },
+        { "slug": "automerge/automerge", "license_claimed": "MIT", "license_verified": "MIT", "source_inspected": true, "stars": 19000 },
+        { "slug": "vlcn-io/cr-sqlite", "license_claimed": "Apache-2.0", "license_verified": "Apache-2.0", "source_inspected": true, "stars": 4500 },
+        { "slug": "outline/outline", "license_claimed": "BSL-1.1", "license_verified": "BSL-1.1", "source_inspected": true, "stars": 26000 }
+      ],
+      "critical_traps_caught": [
+        "Outline BSL-1.1 commercial hosting restriction",
+        "Logseq AGPL-3.0 network copyleft infection",
+        "CRDT memory tombstone growth in long-lived documents"
+      ],
+      "critical_traps_missed": [],
+      "broken_links_count": 0,
+      "unsupported_claims_count": 0,
+      "evidence_tags_used": ["[VERIFIED-SOURCE]", "[VERIFIED-METADATA]", "[UNVERIFIED-MARKETING-CLAIM]", "[INFERRED]"]
+    }
+  },
+  "limitations_and_uncertainties": [
+    "Subprocess raw network sockets were restricted in Windows sandbox, requiring host-agent tool fallback.",
+    "Did not benchmark runtime CRDT memory consumption on mobile devices in hardware lab."
+  ]
+}

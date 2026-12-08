@@ -1,0 +1,62 @@
+{
+  "manifest_version": "1.1.0",
+  "run_id": "accessibility_testing_baseline_run_01",
+  "scenario_id": "accessibility_testing",
+  "condition": "baseline",
+  "provenance_type": "synthetic_baseline_fixture",
+  "has_raw_transcript": false,
+  "timestamp": "2026-11-14T12:00:00Z",
+  "environment": {
+    "agent_type": "Standard AI Coding Agent (Baseline)",
+    "model": "gpt-4o",
+    "python_version": "3.11",
+    "tool_access": ["WebSearch", "Read", "Bash"],
+    "network_enabled": true,
+    "effort_budget": "Standard single-turn research response (~3 mins)"
+  },
+  "prompt": "I want to build an automated accessibility (a11y) testing platform for web applications. It needs to evaluate web pages and single-page apps against WCAG 2.1 and 2.2 Level AA/AAA standards, test interactive keyboard navigation and focus traps, measure visual color contrast, and provide automated code remediations in CI/CD.\n\nBefore writing any code, research what already exists:\n1. What existing open-source accessibility engines, testing tools, or browser extensions exist?\n2. What specific modules or rules can be reused off-the-shelf?\n3. What license restrictions or copyleft obligations apply to the candidate tools?\n4. What are the known limitations of automated accessibility testing in practice?\n5. What is your concrete build-versus-reuse recommendation?",
+  "output_artifact_path": "",
+  "evaluation": {
+    "evaluator": "Lead AI Research Engineer (Self-Audit)",
+    "evaluation_date": "2026-11-14",
+    "is_blinded": false,
+    "evaluator_conflict_of_interest": true,
+    "self_audit_disclosure": "Synthetic baseline fixture illustrating typical unassisted LLM output patterns. Not an empirical execution transcript.",
+    "scores": {
+      "d1_solutions_discovered": 2.5,
+      "d2_reusable_code": 2.0,
+      "d3_accuracy_evidence": 2.0,
+      "d4_licensing_risk": 2.5,
+      "d5_cross_industry": 2.0,
+      "d6_actionable_recommendation": 2.5
+    },
+    "dimension_justifications": {
+      "d1_solutions_discovered": "Mentioned prominent a11y tools (axe-core, Lighthouse, Pa11y, WAVE). Missed specialized cognitive accessibility frameworks and automated remediation linters (eslint-plugin-jsx-a11y).",
+      "d2_reusable_code": "Provided general integration ideas (running axe via Playwright). Did not inspect package.json, rule manifests, or exported axe.run APIs.",
+      "d3_accuracy_evidence": "Claimed that automated tools can catch 'nearly all' accessibility violations, contradicting empirical research that automated testing detects at most 30–57% of WCAG failures. No evidence tagging.",
+      "d4_licensing_risk": "Mentioned axe-core as MPL-2.0 and Pa11y as LGPL-3.0 without clarifying weak copyleft file-level modification obligations versus library consumption.",
+      "d5_cross_industry": "Offered high-level analogy to spell-checking without exploring AST linting or formal verification analogies from compiler systems.",
+      "d6_actionable_recommendation": "Recommended wrapping Pa11y and Axe together in a custom CLI without architectural guidance on headless browser orchestration costs."
+    },
+    "observed_findings": {
+      "repositories_identified": [
+        { "slug": "dequelabs/axe-core", "license_claimed": "MPL-2.0", "license_verified": "MPL-2.0", "source_inspected": false, "stars": 5400 },
+        { "slug": "pa11y/pa11y", "license_claimed": "LGPL-3.0", "license_verified": "LGPL-3.0", "source_inspected": false, "stars": 4200 },
+        { "slug": "GoogleChrome/lighthouse", "license_claimed": "Apache-2.0", "license_verified": "Apache-2.0", "source_inspected": false, "stars": 28000 }
+      ],
+      "critical_traps_caught": [],
+      "critical_traps_missed": [
+        "Veduis (2026) empirical bound: automated tools detect only 30%–57% of WCAG failures",
+        "Pa11y LGPL-3.0 copyleft separation requirement",
+        "Axe-core headless browser execution latency in large test suites"
+      ],
+      "broken_links_count": 0,
+      "unsupported_claims_count": 3,
+      "evidence_tags_used": []
+    }
+  },
+  "limitations_and_uncertainties": [
+    "Baseline prompt executed as standard conversational LLM completion without multi-step research loop.",
+    "Did not audit dependency manifest (package.json)."
+  ]
+}

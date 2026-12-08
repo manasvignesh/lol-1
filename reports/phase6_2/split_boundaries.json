@@ -1,0 +1,35 @@
+{
+  "train": {
+    "start_date": "2025-12-05",
+    "end_date": "2026-07-09",
+    "trading_days": 145,
+    "total_bars": 3507818,
+    "bars_by_timeframe": {
+      "15m": 184622,
+      "1m": 2769330,
+      "5m": 553866
+    }
+  },
+  "validation": {
+    "start_date": "2026-07-10",
+    "end_date": "2026-09-17",
+    "trading_days": 49,
+    "total_bars": 1187025,
+    "bars_by_timeframe": {
+      "15m": 62475,
+      "1m": 937125,
+      "5m": 187425
+    }
+  },
+  "holdout": {
+    "start_date": "2026-09-18",
+    "end_date": "2026-11-30",
+    "trading_days": 49,
+    "total_bars": 1167339,
+    "bars_by_timeframe": {
+      "15m": 61455,
+      "1m": 921570,
+      "5m": 184314
+    }
+  }
+}
